@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JsonCraft — Developer JSON, TypeScript &amp; Diff Workbench</title>
+  <meta name="description" content="Client-side developer workbench to format, validate, explore, convert JSON to TypeScript/CSV, and diff payloads privately in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">{ }</span>
+      <span>JsonCraft</span>
+      <span class="pill-note">100% local · private</span>
+    </div>
+    <div class="toolbar">
+      <button id="formatBtn" class="btn btn-primary" type="button">Format</button>
+      <button id="minifyBtn" class="btn" type="button">Minify</button>
+      <button id="sortBtn" class="btn" type="button">Sort Keys</button>
+      <button id="sampleBtn" class="btn" type="button">Sample</button>
+      <button id="clearBtn" class="btn" type="button">Clear</button>
+      <button id="themeBtn" class="btn" type="button">Light</button>
+      <a class="back" href="https://nikilbb.github.io/" target="_blank" rel="noopener">← Portfolio</a>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <section class="pane">
+      <div class="pane-head">
+        <span>INPUT JSON</span>
+        <span id="statusBadge" class="status ok">Valid JSON</span>
+      </div>
+      <textarea id="inputJson" spellcheck="false" aria-label="JSON Input"></textarea>
+      <div class="pane-foot" id="statsBar">0 bytes · 0 keys</div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-head">
+        <div class="tabs" id="outTabs">
+          <button class="tab active" data-tab="tree" type="button">Tree</button>
+          <button class="tab" data-tab="ts" type="button">TypeScript</button>
+          <button class="tab" data-tab="csv" type="button">CSV</button>
+          <button class="tab" data-tab="diff" type="button">Diff</button>
+        </div>
+        <div class="out-actions">
+          <button id="copyBtn" class="btn btn-sm" type="button">Copy</button>
+          <button id="dlBtn" class="btn btn-sm" type="button">Download</button>
+        </div>
+      </div>
+
+      <div id="tab-tree" class="out-body active"></div>
+      <pre id="tab-ts" class="out-body code"></pre>
+      <pre id="tab-csv" class="out-body code"></pre>
+      <div id="tab-diff" class="out-body diff-view">
+        <div class="diff-top">
+          <label for="compareJson">Compare against JSON B:</label>
+          <textarea id="compareJson" spellcheck="false" rows="6" placeholder="Paste second JSON payload to diff against Input…"></textarea>
+        </div>
+        <div id="diffOut" class="diff-out"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
